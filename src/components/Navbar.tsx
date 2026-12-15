@@ -112,10 +112,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {language === 'id' ? 'Keluarga' : 'For families'}
               </button>
               <button
-                onClick={() => handleNavClick('stories')}
+                onClick={() => handleNavClick('pricing')}
                 className="cursor-pointer transition-colors hover:text-primary"
               >
-                {language === 'id' ? 'Cerita' : 'Stories'}
+                {language === 'id' ? 'Harga' : 'Pricing'}
               </button>
             </>
           ) : currentMode === 'play' ? (
