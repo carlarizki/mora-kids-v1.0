@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { MoraLogo, MoraSectionHeader, MoraButton, MoraSunBob } from './ui/MoraPrimitives';
 import { sound } from '../utils/audio';
 
@@ -28,12 +28,6 @@ const PLANS = [
     note: 'For bigger families and extra support.',
     items: ['Everything in Plus', 'Up to 5 child profiles', 'Extended family circle', 'Early feature access'],
   },
-];
-
-const STORIES = [
-  { quote: '“Mora gives us simple ideas that actually fit our everyday life.”', author: 'Andini, mom of 1' },
-  { quote: '“I love how Mora helps us slow down and enjoy the little moments together.”', author: 'Rafael, dad of 1' },
-  { quote: '“It’s not just activities—it’s a new way for our family to connect.”', author: 'Sarah, mom of 2' },
 ];
 
 export const MoraFooterSections: React.FC<MoraFooterSectionsProps> = ({
@@ -118,41 +112,6 @@ export const MoraFooterSections: React.FC<MoraFooterSectionsProps> = ({
         </div>
       </section>
 
-      {/* STORIES SECTION */}
-      <section id="stories" className="bg-sky-soft py-20 lg:py-24 border-y border-border/50">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <MoraSectionHeader eyebrow="Loved by families">
-              Real stories.
-              <br />
-              <span className="text-primary">Brighter days.</span>
-            </MoraSectionHeader>
-
-            <div className="flex gap-2">
-              <MoraButton size="icon" variant="outline" aria-label="Previous story">
-                <ChevronLeft className="size-4" />
-              </MoraButton>
-              <MoraButton size="icon" variant="outline" aria-label="Next story">
-                <ChevronRight className="size-4" />
-              </MoraButton>
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {STORIES.map(({ quote, author }, idx) => (
-              <blockquote key={idx} className="rounded-2xl bg-card p-7 shadow-soft flex flex-col justify-between">
-                <p className="text-base sm:text-lg font-semibold leading-relaxed text-foreground">
-                  {quote}
-                </p>
-                <footer className="mt-5 text-sm font-medium text-ink-soft">
-                  — {author}
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* INSPIRATION NEWSLETTER */}
       <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl bg-secondary px-6 py-10 sm:px-12 border border-primary/10">
@@ -224,7 +183,6 @@ export const MoraFooterSections: React.FC<MoraFooterSectionsProps> = ({
               links: [
                 { name: 'Activity ideas', href: '#features' },
                 { name: 'Parenting tips', href: '#features' },
-                { name: 'Stories', href: '#stories' },
                 { name: 'Family routines', href: '#for-families' },
               ],
             },
@@ -234,7 +192,6 @@ export const MoraFooterSections: React.FC<MoraFooterSectionsProps> = ({
                 { name: 'Grown-ups Dashboard', action: onOpenParentCorner },
                 { name: 'Invite family', href: '#for-families' },
                 { name: 'Family circle', href: '#for-families' },
-                { name: 'Community', href: '#stories' },
               ],
             },
           ].map(({ title, links }) => (
